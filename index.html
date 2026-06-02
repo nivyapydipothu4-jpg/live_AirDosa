@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AirDosa — AI-Powered Instant Drone Dosa Delivery</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Craving a hot, crispy masala dosa? AirDosa delivers freshly-made griddled dosas to your balcony or window sill via autonomous AI drones in under 7 minutes.">
+  <meta name="keywords" content="AirDosa, drone delivery, instant food, dosa delivery, Indian food tech, AI drone delivery, Bangalore food tech">
+  <meta name="author" content="AirDosa Labs">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AirDosa — AI-Powered Instant Drone Dosa Delivery">
+  <meta property="og:description" content="Hot, crispy griddled dosas delivered to your balcony via autonomous AI drones in under 7 minutes.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    /* ==========================================
+       DESIGN SYSTEM & CSS VARIABLES
+       ========================================== */
+    :root {
+      --bg-primary: #06070a;
+      --bg-secondary: #0d0f17;
+      --bg-tertiary: #161a29;
+      
+      --accent-saffron: #ff6b00;
+      --accent-saffron-glow: rgba(255, 107, 0, 0.45);
+      --accent-saffron-light: #ff8533;
+      
+      --accent-chutney: #00f290;
+      --accent-chutney-glow: rgba(0, 242, 144, 0.3);
+      --accent-chutney-dark: #00b560;
+      
+      --text-white: #ffffff;
+      --text-gray-100: #f3f4f6;
+      --text-gray-300: #d1d5db;
+      --text-gray-400: #9ca3af;
+      --text-gray-600: #4b5563;
+      
+      --glass-bg: rgba(13, 15, 23, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-shadow: rgba(0, 0, 0, 0.5);
+      
+      --font-heading: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Outfit', sans-serif;
+      
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: all 0.2s ease;
+      
+      scroll-behavior: smooth;
+    }
+
+    /* ==========================================
+       BASE STYLES & RESET
+       ========================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-gray-100);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--text-white);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-fast);
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Scrollbar Style */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-tertiary);
+      border-radius: 5px;
+      border: 2px solid var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-saffron);
+    }
+
+    /* ==========================================
+       UTILITY CLASSES
+       ========================================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .gradient-text {
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .saffron-grad {
+      background-image: linear-gradient(135deg, var(--accent-saffron-light), var(--accent-saffron));
+    }
+
+    .chutney-grad {
+      background-image: linear-gradient(135deg, var(--accent-chutney), var(--accent-chutney-dark));
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-saffron), #ff3c00);
+      color: var(--text-white);
+      box-shadow: 0 8px 24px var(--accent-saffron-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255, 107, 0, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-white);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px var(--glass-shadow);
+      transition: var(--transition-smooth);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 107, 0, 0.2);
+      box-shadow: 0 15px 45px rgba(255, 107, 0, 0.05);
+    }
+
+    /* Scroll Reveal Styles */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================
+       NAVBAR
+       ========================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.2rem 0;
+      background: rgba(6, 7, 10, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: var(--transition-smooth);
+    }
+
+    .navbar.scrolled {
+      padding: 0.8rem 0;
+      background: var(--bg-secondary);
+      border-bottom-color: rgba(255, 107, 0, 0.15);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-family: var(--font-heading);
+      letter-spacing: -0.03em;
+    }
+
+    .logo-icon {
+      color: var(--accent-saffron);
+      filter: drop-shadow(0 0 8px var(--accent-saffron-glow));
+      animation: spin-slow 12s linear infinite;
+    }
+
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .logo-text span {
+      color: var(--accent-chutney);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-gray-300);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-saffron);
+      transition: var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-white);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-white);
+      cursor: pointer;
+    }
+
+    /* ==========================================
+       HERO SECTION
+       ========================================== */
+    .hero {
+      position: relative;
+      padding-top: 10rem;
+      padding-bottom: 7rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background-image: radial-gradient(circle at 70% 30%, rgba(255, 107, 0, 0.08), transparent 50%),
+                        radial-gradient(circle at 10% 80%, rgba(0, 242, 144, 0.04), transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1.2rem;
+      background: rgba(255, 107, 0, 0.1);
+      border: 1px solid rgba(255, 107, 0, 0.25);
+      border-radius: 50px;
+      color: var(--accent-saffron-light);
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      animation: pulse-border 3s infinite alternate;
+    }
+
+    @keyframes pulse-border {
+      0% { border-color: rgba(255, 107, 0, 0.2); box-shadow: 0 0 5px rgba(255, 107, 0, 0.05); }
+      100% { border-color: rgba(255, 107, 0, 0.6); box-shadow: 0 0 15px rgba(255, 107, 0, 0.2); }
+    }
+
+    .hero-title {
+      font-size: 3.8rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.2rem;
+      color: var(--text-gray-300);
+      margin-bottom: 2.5rem;
+      max-width: 540px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 2rem;
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      color: var(--text-white);
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .stat-item p {
+      font-size: 0.9rem;
+      color: var(--text-gray-400);
+      font-weight: 500;
+    }
+
+    /* Right side image container */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1 / 1;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--glass-border);
+      animation: float-hero 6s ease-in-out infinite;
+    }
+
+    @keyframes float-hero {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+
+    .hero-image-wrapper:hover .hero-image {
+      transform: scale(1.05);
+    }
+
+    .glowing-orb {
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-saffron-glow) 0%, transparent 70%);
+      filter: blur(20px);
+      z-index: -1;
+      animation: pulse-orb 4s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      top: -50px;
+      right: -50px;
+    }
+
+    .orb-2 {
+      bottom: -80px;
+      left: -50px;
+      background: radial-gradient(circle, var(--accent-chutney-glow) 0%, transparent 70%);
+    }
+
+    @keyframes pulse-orb {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.2); opacity: 0.9; }
+    }
+
+    /* ==========================================
+       FEATURES SECTION
+       ========================================== */
+    .features-sec {
+      padding: 7rem 0;
+      background-color: var(--bg-secondary);
+      position: relative;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 5rem auto;
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: rgba(0, 242, 144, 0.08);
+      border: 1px solid rgba(0, 242, 144, 0.2);
+      border-radius: 50px;
+      color: var(--accent-chutney);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 2.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-gray-400);
+      font-size: 1.1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2rem;
+    }
+
+    .feature-card {
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(255, 107, 0, 0.03), transparent);
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-icon-wrapper {
+      width: 65px;
+      height: 65px;
+      border-radius: 16px;
+      background: rgba(255, 107, 0, 0.08);
+      border: 1px solid rgba(255, 107, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-saffron);
+      margin-bottom: 2rem;
+      transition: var(--transition-smooth);
+      box-shadow: 0 5px 15px rgba(255, 107, 0, 0.05);
+    }
+
+    .feature-card:hover .feature-icon-wrapper {
+      background: var(--accent-saffron);
+      color: var(--text-white);
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 8px 25px rgba(255, 107, 0, 0.3);
+    }
+
+    .feature-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card p {
+      color: var(--text-gray-400);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* ==========================================
+       HOW IT WORKS & LIVE SIMULATOR
+       ========================================== */
+    .simulator-sec {
+      padding: 7rem 0;
+      background-image: radial-gradient(circle at 10% 20%, rgba(255, 107, 0, 0.04), transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(0, 242, 144, 0.04), transparent 40%);
+    }
+
+    .simulator-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding: 1rem;
+      border-radius: 15px;
+      transition: var(--transition-smooth);
+    }
+
+    .step-item:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .step-number {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--accent-saffron);
+      background: rgba(255, 107, 0, 0.1);
+      border: 1px solid rgba(255, 107, 0, 0.2);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-content h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-content p {
+      color: var(--text-gray-400);
+      font-size: 0.95rem;
+    }
+
+    /* Simulator UI Panel */
+    .simulator-card {
+      padding: 2rem;
+      border-radius: 24px;
+      background: rgba(13, 15, 23, 0.85);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .simulator-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--text-gray-600);
+    }
+
+    .status-active .status-dot {
+      background-color: var(--accent-saffron);
+      animation: blink 1s infinite alternate;
+    }
+
+    .status-success .status-dot {
+      background-color: var(--accent-chutney);
+    }
+
+    @keyframes blink {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    .simulator-display {
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Interactive Dosa Form */
+    .order-configurator {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-gray-300);
+    }
+
+    .config-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+    }
+
+    .config-btn {
+      padding: 0.7rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      color: var(--text-gray-300);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .config-btn:hover {
+      border-color: rgba(255, 107, 0, 0.3);
+      background: rgba(255, 107, 0, 0.02);
+    }
+
+    .config-btn.active {
+      background: rgba(255, 107, 0, 0.1);
+      border-color: var(--accent-saffron);
+      color: var(--text-white);
+      box-shadow: 0 0 10px rgba(255, 107, 0, 0.15);
+    }
+
+    /* Flight Map Simulation */
+    .flight-tracker {
+      width: 100%;
+      height: 320px;
+      background: #090a10;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      display: none; /* Hidden initially */
+    }
+
+    .grid-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: 20px 20px;
+      background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px);
+    }
+
+    .svg-map {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    .map-node {
+      fill: var(--bg-tertiary);
+      stroke: var(--glass-border);
+      stroke-width: 1.5;
+    }
+
+    .map-node.hub {
+      fill: rgba(0, 242, 144, 0.1);
+      stroke: var(--accent-chutney);
+    }
+
+    .map-node.home {
+      fill: rgba(255, 107, 0, 0.1);
+      stroke: var(--accent-saffron);
+    }
+
+    .flight-path {
+      stroke: rgba(255, 107, 0, 0.2);
+      stroke-width: 2.5;
+      stroke-dasharray: 6 4;
+      fill: none;
+    }
+
+    .flight-path-active {
+      stroke: var(--accent-saffron);
+      stroke-width: 3;
+      fill: none;
+      stroke-dasharray: 300;
+      stroke-dashoffset: 300;
+      animation: drawPath 12s linear forwards;
+    }
+
+    @keyframes drawPath {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .drone-tracker-icon {
+      filter: drop-shadow(0 0 10px var(--accent-saffron));
+      transform-origin: center;
+      animation: shake 0.2s infinite alternate;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(0, 0) scale(1.1); }
+      100% { transform: translate(1px, 1px) scale(1.1); }
+    }
+
+    /* Live Feed logs */
+    .status-logs {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(13, 15, 23, 0.95);
+      border-top: 1px solid var(--glass-border);
+      padding: 0.8rem 1.2rem;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--accent-chutney);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .log-spinner {
+      animation: spin 1s linear infinite;
+    }
+
+    /* Delivery Completed Screen */
+    .delivery-success-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1.5rem;
+      width: 100%;
+      height: 320px;
+    }
+
+    .success-icon-wrapper {
+      width: 80px;
+      height: 80px;
+      background: rgba(0, 242, 144, 0.1);
+      border: 2px solid var(--accent-chutney);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-chutney);
+      box-shadow: 0 0 30px rgba(0, 242, 144, 0.2);
+      animation: scaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes scaleUp {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ==========================================
+       PRICING SECTION
+       ========================================== */
+    .pricing-sec {
+      padding: 7rem 0;
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .pricing-card.premium {
+      border-color: rgba(255, 107, 0, 0.4);
+      box-shadow: 0 15px 45px rgba(255, 107, 0, 0.08);
+      background-image: radial-gradient(circle at 100% 0, rgba(255, 107, 0, 0.08), transparent 35%);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: linear-gradient(135deg, var(--accent-saffron), #ff3c00);
+      color: var(--text-white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .plan-name {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-desc {
+      color: var(--text-gray-400);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .price-currency {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .price-amount {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1;
+    }
+
+    .price-period {
+      color: var(--text-gray-400);
+      font-size: 1rem;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1rem;
+      color: var(--text-gray-300);
+    }
+
+    .plan-features li i {
+      flex-shrink: 0;
+    }
+
+    .plan-features li.unlocked i {
+      color: var(--accent-chutney);
+    }
+
+    .plan-features li.locked {
+      color: var(--text-gray-600);
+    }
+
+    .plan-features li.locked i {
+      color: var(--text-gray-600);
+    }
+
+    .pricing-card .btn {
+      width: 100%;
+    }
+
+    /* ==========================================
+       FOOTER
+       ========================================== */
+    .footer {
+      padding: 5rem 0 3rem 0;
+      background-color: var(--bg-primary);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.5fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .footer-desc {
+      color: var(--text-gray-400);
+      font-size: 0.95rem;
+      max-width: 320px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-gray-300);
+      transition: var(--transition-smooth);
+    }
+
+    .social-btn:hover {
+      background: var(--accent-saffron);
+      color: var(--text-white);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px var(--accent-saffron-glow);
+    }
+
+    .footer-links-col h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--text-gray-400);
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-saffron-light);
+      padding-left: 5px;
+    }
+
+    .footer-newsletter h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-newsletter p {
+      color: var(--text-gray-400);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.6rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border);
+      padding: 0.35rem;
+      border-radius: 50px;
+      position: relative;
+    }
+
+    .newsletter-form input {
+      background: none;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      color: var(--text-white);
+      font-size: 0.95rem;
+      flex-grow: 1;
+      outline: none;
+    }
+
+    .newsletter-form input::placeholder {
+      color: var(--text-gray-600);
+    }
+
+    .newsletter-form button {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.85rem;
+    }
+
+    .newsletter-success {
+      display: none;
+      color: var(--accent-chutney);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--glass-border);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-gray-600);
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================
+       FLOATING ACTION BUTTON (ORDER NOW)
+       ========================================== */
+    .floating-cta {
+      position: fixed;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      z-index: 999;
+      background: linear-gradient(135deg, var(--accent-saffron), #ff3c00);
+      color: var(--text-white);
+      border-radius: 50px;
+      padding: 1rem 1.8rem;
+      box-shadow: 0 10px 30px rgba(255, 107, 0, 0.5);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      animation: float-bounce 3s infinite ease-in-out;
+      transition: var(--transition-smooth);
+    }
+
+    .floating-cta:hover {
+      transform: scale(1.08) translateY(-5px);
+      box-shadow: 0 15px 40px rgba(255, 107, 0, 0.7);
+    }
+
+    .floating-cta-pulse {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50px;
+      border: 2px solid var(--accent-saffron);
+      z-index: -1;
+      opacity: 0;
+      animation: pulse-ring 2.5s infinite ease-out;
+    }
+
+    @keyframes float-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    /* ==========================================
+       ORDER POPUP / MODAL
+       ========================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(6, 7, 10, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 600px;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-white);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent-saffron);
+    }
+
+    /* ==========================================
+       RESPONSIVE DESIGN BREAKPOINTS
+       ========================================== */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+      }
+      .hero-tagline {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-stats {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .hero-visual {
+        order: -1;
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .simulator-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+      .footer-brand {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem 0;
+      }
+      .nav-links {
+        display: none; /* Add JS drawer for full mobile menu later */
+      }
+      .mobile-menu-toggle {
+        display: block;
+      }
+      .hero-title {
+        font-size: 2.8rem;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .footer-brand {
+        grid-column: span 1;
+      }
+      .floating-cta {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        padding: 0.8rem 1.4rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       NAVBAR SECTION
+       ========================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <i data-lucide="compass" class="logo-icon"></i>
+        <div class="logo-text">Air<span>Dosa</span></div>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button class="btn btn-secondary" onclick="openOrderModal()">Track Flight</button>
+        <button class="btn btn-primary" onclick="openOrderModal()">Order Now</button>
+        <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       HERO SECTION
+       ========================================== -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <i data-lucide="zap" style="width: 14px; height: 14px;"></i>
+            India's First Autonomous Food Drone
+          </div>
+          <h1 class="hero-title">
+            Hot, Crispy Dosas.<br>
+            <span class="gradient-text saffron-grad">Lowered from the Skies.</span>
+          </h1>
+          <p class="hero-tagline">
+            Why wait in traffic? AirDosa’s autonomous drone fleet delivers fresh, stone-griddled dosas to your balcony in under 7 minutes. Thermal-shielded and steaming hot.
+          </p>
+          
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="openOrderModal()">
+              Order Now <i data-lucide="arrow-right"></i>
+            </button>
+            <a href="#how-it-works" class="btn btn-secondary">
+              Watch Simulator <i data-lucide="play"></i>
+            </a>
+          </div>
+          
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h3 id="stat-drones">124</h3>
+              <p>Active Drones</p>
+            </div>
+            <div class="stat-item">
+              <h3>6.8<span style="font-size: 1.2rem; color: var(--accent-saffron);">min</span></h3>
+              <p>Avg. Delivery Time</p>
+            </div>
+            <div class="stat-item">
+              <h3 id="stat-delivered">14,284</h3>
+              <p>Dosas Delivered Today</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-visual reveal">
+          <div class="glowing-orb orb-1"></div>
+          <div class="glowing-orb orb-2"></div>
+          <div class="hero-image-wrapper">
+            <!-- Loading local generated high quality drone dosa delivery image -->
+            <img src="assets/hero_drone_dosa.png" alt="Futuristic AirDosa drone delivering freshly baked dosa" class="hero-image">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       FEATURES SECTION
+       ========================================== */
+       ========================================== -->
+  <section class="features-sec" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-badge">Fast-Food Redefined</div>
+        <h2 class="section-title">Engineered For Crispy Perfection</h2>
+        <p class="section-subtitle">We engineered every step from batter dispatch to balcony drop to ensure you never eat a soggy delivery dosa again.</p>
+      </div>
+      
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="glass-card feature-card reveal">
+          <div class="feature-icon-wrapper">
+            <i data-lucide="zap" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>Sub-7 Min Delivery</h3>
+          <p>By flying in dedicated low-altitude micro-corridors, our autonomous AI drones bypass city gridlocks completely. Get your food hot and fresh in minutes.</p>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="glass-card feature-card reveal">
+          <div class="feature-icon-wrapper">
+            <i data-lucide="flame" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>Griddled On Demand</h3>
+          <p>No stale food. Your dosa is baked inside local neighborhood autonomous kitchen pods the exact second you checkout, then immediately loaded into a drone thermal pod.</p>
+        </div>
+        
+        <!-- Feature 3 -->
+        <div class="glass-card feature-card reveal">
+          <div class="feature-icon-wrapper">
+            <i data-lucide="target" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>Precision Balcony Drop</h3>
+          <p>Using LIDAR lasers and winch-lowering technology, our drones safely lower your dosa package exactly onto your balcony, patio table, or flat roof without landing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       HOW IT WORKS & LIVE SIMULATOR
+       ========================================== -->
+  <section class="simulator-sec" id="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-badge">Live Experience</div>
+        <h2 class="section-title">How The Magic Happens</h2>
+        <p class="section-subtitle">Configure your custom dosa below and launch a simulated test flight to witness our autonomous network in action.</p>
+      </div>
+      
+      <div class="simulator-grid">
+        <div class="steps-container reveal">
+          <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Customize & Confirm</h3>
+              <p>Choose your flour type (classic, rava, or nutrient-dense ragi) and select your fillings. Pay instantly with UPI.</p>
+            </div>
+          </div>
+          
+          <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Smart Pod Griddling</h3>
+              <p>Our autonomous kitchen pod pours and griddles your dosa with automated precision, adding ghee, butter, and fillings to crispy golden perfection.</p>
+            </div>
+          </div>
+          
+          <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Drone Dispatch</h3>
+              <p>The dosa is rolled, packed into a biodegradable thermal cylinder, and locked into a drone. The AI plots the optimal route.</p>
+            </div>
+          </div>
+          
+          <div class="step-item">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Balcony Delivery</h3>
+              <p>The drone hovers above your coordinates, gently lowers the thermal capsule on a cable, releases it, and heads back to the pod.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Live Simulator Terminal -->
+        <div class="simulator-card reveal" id="simulator-terminal">
+          <div class="simulator-header">
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+              <i data-lucide="terminal" style="color: var(--accent-saffron); width: 18px; height: 18px;"></i>
+              <span style="font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em; color: var(--text-white);">AIRDOSA SIMULATOR v2.4</span>
+            </div>
+            <div class="status-badge status-idle" id="simulator-status-badge">
+              <span class="status-dot"></span>
+              <span id="simulator-status-text">SYSTEM READY</span>
+            </div>
+          </div>
+          
+          <div class="simulator-display">
+            <!-- STEP 1: CONFIGURATION FORM -->
+            <div class="order-configurator" id="configurator-screen">
+              <div class="form-group">
+                <label>1. Select Dosa Batter</label>
+                <div class="config-options" id="batter-options">
+                  <button class="config-btn active" onclick="selectOption('batter', this, 'Classic Gold')">Classic Rice</button>
+                  <button class="config-btn" onclick="selectOption('batter', this, 'Rava Crispy')">Rava Onion</button>
+                  <button class="config-btn" onclick="selectOption('batter', this, 'Healthy Ragi')">Ragi Diet</button>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label>2. Choose Filling</label>
+                <div class="config-options" id="filling-options">
+                  <button class="config-btn active" onclick="selectOption('filling', this, 'Masala Ghee Roast')">Masala Roast</button>
+                  <button class="config-btn" onclick="selectOption('filling', this, 'Cheese Chilli Podi')">Cheese Chilli</button>
+                  <button class="config-btn" onclick="selectOption('filling', this, 'Mysore Masala Special')">Mysore Special</button>
+                </div>
+              </div>
+              
+              <div class="form-group" style="margin-top: 0.5rem;">
+                <label>3. Delivery Balcony Level</label>
+                <div class="config-options" id="floor-options">
+                  <button class="config-btn" onclick="selectOption('floor', this, '3rd Floor')">3rd Floor</button>
+                  <button class="config-btn active" onclick="selectOption('floor', this, '5th Floor')">5th Floor</button>
+                  <button class="config-btn" onclick="selectOption('floor', this, 'Penthouse Rooftop')">Rooftop</button>
+                </div>
+              </div>
+              
+              <button class="btn btn-primary" onclick="launchSimulation()" style="margin-top: 1rem;">
+                <i data-lucide="send"></i> Launch Delivery Drone!
+              </button>
+            </div>
+            
+            <!-- STEP 2: ACTIVE TRACKING MAP -->
+            <div class="flight-tracker" id="tracker-screen">
+              <div class="grid-bg"></div>
+              <svg class="svg-map" viewBox="0 0 400 300">
+                <!-- Kitchen Pod Hub -->
+                <circle cx="50" cy="220" r="16" class="map-node hub" />
+                <text x="50" y="250" fill="#00f290" font-size="10" font-family="monospace" text-anchor="middle">KITCHEN HUB 4B</text>
+                
+                <!-- Destination -->
+                <circle cx="340" cy="80" r="16" class="map-node home" />
+                <text x="340" y="110" fill="#ff6b00" font-size="10" font-family="monospace" text-anchor="middle">YOUR BALCONY</text>
+                
+                <!-- Delivery Path -->
+                <path d="M 50 220 Q 200 130 340 80" class="flight-path" id="flight-path-bg" />
+                <path d="M 50 220 Q 200 130 340 80" class="flight-path-active" id="flight-path-active" />
+                
+                <!-- Animating Drone Group -->
+                <g id="drone-marker" transform="translate(50, 220)">
+                  <circle cx="0" cy="0" r="8" fill="#ff6b00" class="drone-tracker-icon" />
+                  <circle cx="0" cy="0" r="12" stroke="#ff6b00" stroke-width="1" fill="none" style="animation: pulse-ring 1.5s infinite;" />
+                  <!-- Miniature drone propellors graphic -->
+                  <line x1="-12" y1="-8" x2="12" y2="8" stroke="#ffffff" stroke-width="1.5" />
+                  <line x1="-12" y1="8" x2="12" y2="-8" stroke="#ffffff" stroke-width="1.5" />
+                </g>
+              </svg>
+              
+              <div class="status-logs">
+                <div class="log-item">
+                  <i data-lucide="loader" class="log-spinner" style="width: 14px; height: 14px;"></i>
+                  <span id="log-text">Telemetry active. Drone initialized...</span>
+                </div>
+                <div id="log-timer" style="font-weight: 700; color: var(--text-white);">ETA: --</div>
+              </div>
+            </div>
+            
+            <!-- STEP 3: SUCCESS PANEL -->
+            <div class="delivery-success-screen" id="success-screen">
+              <div class="success-icon-wrapper">
+                <i data-lucide="check" style="width: 45px; height: 45px;"></i>
+              </div>
+              <div>
+                <h3 style="font-size: 1.6rem; margin-bottom: 0.5rem; color: var(--accent-chutney);">Dosa Safely Lowered!</h3>
+                <p style="color: var(--text-gray-300); max-width: 380px; font-size: 0.95rem; margin: 0 auto 1.5rem auto;">
+                  Your <strong id="summary-batter">Classic Gold</strong> with <strong id="summary-filling">Masala Ghee Roast</strong> has landed on your <strong id="summary-floor">5th Floor</strong> balcony. Dig in while it's crackling!
+                </p>
+                <button class="btn btn-secondary" onclick="resetSimulation()">
+                  <i data-lucide="refresh-cw"></i> Fly Another Order
+                </button>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       PRICING SECTION
+       ========================================== -->
+  <section class="pricing-sec" id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-badge">Pricing Plans</div>
+        <h2 class="section-title">Unlock The Drone Dosa Pass</h2>
+        <p class="section-subtitle">Get hot dosas flying into your life regularly with our subscription passes. Zero delivery fees, priority griddles, ultimate speed.</p>
+      </div>
+      
+      <div class="pricing-grid">
+        <!-- Plan 1 -->
+        <div class="glass-card pricing-card reveal">
+          <div class="plan-name">Dosa Pass Lite</div>
+          <p class="plan-desc">Perfect for satisfying those weekly morning cravings.</p>
+          <div class="plan-price">
+            <span class="price-currency">₹</span>
+            <span class="price-amount">199</span>
+            <span class="price-period">/ month</span>
+          </div>
+          
+          <ul class="plan-features">
+            <li class="unlocked"><i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i> 5 Free Drone Deliveries / mo</li>
+            <li class="unlocked"><i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i> Standard Dispatch Priority</li>
+            <li class="unlocked"><i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i> Access to Classic Menu</li>
+            <li class="locked"><i data-lucide="x-circle" style="width: 18px; height: 18px;"></i> No Balcony-Specific Target Tuning</li>
+            <li class="locked"><i data-lucide="x-circle" style="width: 18px; height: 18px;"></i> No Access to Special Chef Pods</li>
+          </ul>
+          
+          <button class="btn btn-secondary" onclick="openOrderModal()">Subscribe Now</button>
+        </div>
+        
+        <!-- Plan 2 -->
+        <div class="glass-card pricing-card premium reveal">
+          <div class="popular-badge">Most Popular</div>
+          <div class="plan-name" style="color: var(--accent-saffron-light);">Dosa Club Pro</div>
+          <p class="plan-desc">For the true dosa connoisseur who demands speed & variety.</p>
+          <div class="plan-price">
+            <span class="price-currency">₹</span>
+            <span class="price-amount">499</span>
+            <span class="price-period">/ month</span>
+          </div>
+          
+          <ul class="plan-features">
+            <li class="unlocked"><i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i> Unlimited Free Deliveries</li>
+            <li class="unlocked"><i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i> Top-Priority "Hot griddle" Dispatch</li>
+            <li class="unlocked"><i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i> Unlock Gourmet & Fusion Menu</li>
+            <li class="unlocked"><i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i> Micro-LIDAR Precision Balcony Drop</li>
+            <li class="unlocked"><i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i> Gold-insulated returnable thermal pods</li>
+          </ul>
+          
+          <button class="btn btn-primary" onclick="openOrderModal()">Join The Club</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <i data-lucide="compass" class="logo-icon"></i>
+            <div class="logo-text">Air<span>Dosa</span></div>
+          </a>
+          <p class="footer-desc">
+            Bringing automated cloud-cooking and high-precision drone technology together to deliver the freshest hot breakfast across modern metropolitan India.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+            <a href="#" class="social-btn" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="Linkedin"><i data-lucide="linkedin"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links-col">
+          <h3>Launch Areas</h3>
+          <ul class="footer-links">
+            <li><a href="#">Indiranagar, BLR</a></li>
+            <li><a href="#">HSR Layout, BLR</a></li>
+            <li><a href="#">Koramangala, BLR</a></li>
+            <li><a href="#">Whitefield, BLR</a></li>
+            <li><a href="#">Jayanagar, BLR</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-newsletter">
+          <h3>Stay Updated</h3>
+          <p>Get notified when our drone service takes flight in your neighborhood.</p>
+          <form class="newsletter-form" id="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+            <input type="email" placeholder="Enter your email" required id="newsletter-email">
+            <button type="submit" class="btn btn-primary">Notify Me</button>
+          </form>
+          <div class="newsletter-success" id="newsletter-success-msg">
+            <i data-lucide="check-circle-2" style="width: 16px; height: 16px;"></i> Newsletter subcribed successfully!
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 AirDosa Labs Technologies Private Limited. All rights reserved.</p>
+        <p style="display: flex; align-items: center; gap: 0.3rem;">
+          Made with <i data-lucide="heart" style="color: var(--accent-saffron); width: 14px; height: 14px; fill: var(--accent-saffron);"></i> in India
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       FLOATING ACTION BUTTON
+       ========================================== -->
+  <button class="floating-cta" onclick="openOrderModal()" aria-label="Order Now Floating Button">
+    <div class="floating-cta-pulse"></div>
+    <i data-lucide="compass" style="animation: spin-slow 8s linear infinite;"></i>
+    <span>Order Now</span>
+  </button>
+
+  <!-- ==========================================
+       ORDER POPUP MODAL
+       ========================================== -->
+  <div class="modal-overlay" id="order-modal" onclick="closeOrderModal(event)">
+    <div class="glass-card modal-content" onclick="event.stopPropagation()" style="padding: 3rem 2rem; position: relative;">
+      <button class="close-btn" onclick="closeOrderModal()" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+      
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem; font-family: var(--font-heading);">Launch An AirDosa Flight</h2>
+        <p style="color: var(--text-gray-400); font-size: 0.95rem;">Configure your drone and witness flight telemetry directly inside our interactive map simulator below.</p>
+      </div>
+      
+      <div style="display: flex; flex-direction: column; gap: 1.5rem; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 1rem; background: rgba(255, 107, 0, 0.05); padding: 1rem 1.5rem; border-radius: 16px; border: 1px solid rgba(255, 107, 0, 0.15); width: 100%;">
+          <i data-lucide="info" style="color: var(--accent-saffron); flex-shrink: 0;"></i>
+          <p style="font-size: 0.9rem; color: var(--text-gray-300); line-height: 1.4;">
+            We are currently running drone test grids in Indiranagar & Koramangala. Use our live interactive flight simulator in the next section to trigger a delivery demonstration.
+          </p>
+        </div>
+        
+        <button class="btn btn-primary" onclick="scrollAndSimulate()" style="width: 100%;">
+          Go to Flight Simulator <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       JAVASCRIPT SCRIPTS
+       ========================================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Scroll Navbar Background Effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Scroll Reveal Intersection Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // Reveal only once
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
+    });
+
+    revealElements.forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // Simulating Live Stat counters incrementing
+    setInterval(() => {
+      const statDrones = document.getElementById('stat-drones');
+      const statDelivered = document.getElementById('stat-delivered');
+      
+      // Drone fluctuations
+      if (statDrones) {
+        let val = parseInt(statDrones.innerText);
+        // Randomly add/subtract a drone
+        if (Math.random() > 0.6) {
+          val += Math.random() > 0.5 ? 1 : -1;
+          statDrones.innerText = Math.max(80, Math.min(150, val));
+        }
+      }
+      
+      // Delivery counter increase
+      if (statDelivered) {
+        let val = parseInt(statDelivered.innerText.replace(',', ''));
+        val += Math.floor(Math.random() * 2) + 1;
+        statDelivered.innerText = val.toLocaleString();
+      }
+    }, 4000);
+
+    // ==========================================
+    // INTERACTIVE FLIGHT SIMULATOR CODE
+    // ==========================================
+    let orderConfig = {
+      batter: 'Classic Gold',
+      filling: 'Masala Ghee Roast',
+      floor: '5th Floor'
+    };
+
+    function selectOption(category, element, value) {
+      // Deactivate siblings
+      const parent = element.parentElement;
+      const buttons = parent.querySelectorAll('.config-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      
+      // Activate clicked
+      element.classList.add('active');
+      
+      // Update config
+      orderConfig[category] = value;
+    }
+
+    // Modal Control
+    const orderModal = document.getElementById('order-modal');
+
+    function openOrderModal() {
+      orderModal.classList.add('active');
+    }
+
+    function closeOrderModal(event) {
+      if (!event || event.target === orderModal || event.currentTarget.classList.contains('close-btn')) {
+        orderModal.classList.remove('active');
+      }
+    }
+
+    function scrollAndSimulate() {
+      closeOrderModal();
+      const simSection = document.getElementById('how-it-works');
+      simSection.scrollIntoView({ behavior: 'smooth' });
+      
+      // Subtle pulse overlay effect to direct attention
+      setTimeout(() => {
+        const term = document.getElementById('simulator-terminal');
+        term.style.outline = '3px solid var(--accent-saffron)';
+        setTimeout(() => {
+          term.style.outline = 'none';
+        }, 1500);
+      }, 800);
+    }
+
+    // Simulator Core Engine
+    const configScreen = document.getElementById('configurator-screen');
+    const trackerScreen = document.getElementById('tracker-screen');
+    const successScreen = document.getElementById('success-screen');
+    const statusText = document.getElementById('simulator-status-text');
+    const statusBadge = document.getElementById('simulator-status-badge');
+    const logText = document.getElementById('log-text');
+    const logTimer = document.getElementById('log-timer');
+    const droneMarker = document.getElementById('drone-marker');
+    const pathActive = document.getElementById('flight-path-active');
+
+    function launchSimulation() {
+      // Switch screen
+      configScreen.style.display = 'none';
+      trackerScreen.style.display = 'block';
+      successScreen.style.display = 'none';
+      
+      // Status update
+      statusBadge.className = 'status-badge status-active';
+      statusText.innerText = 'DRONE DISPATCHED';
+      
+      // Reset map animation elements
+      pathActive.style.animation = 'none';
+      pathActive.offsetHeight; /* trigger reflow */
+      pathActive.style.animation = 'drawPath 8s linear forwards';
+      
+      // Track along SVG path
+      const path = document.getElementById('flight-path-active');
+      const pathLength = path.getTotalLength();
+      
+      let startTime = null;
+      const duration = 8000; // 8 seconds flight
+      
+      const logs = [
+        { time: 0, msg: "Baking dosa... Stone-griddle pod activated." },
+        { time: 1500, msg: "Rolling and loading into thermal capsule. Launching propellers..." },
+        { time: 3000, msg: "Takeoff! Climbing to micro-corridor (40 meters)." },
+        { time: 4500, msg: "LIDAR tracking online. Crosswinds 8kts. Adjusting telemetry." },
+        { time: 6000, msg: "Destination reached. Drone hovering. Initiating winch drop..." },
+        { time: 7200, msg: "Thermal seal released. Safe contact registered on balcony." }
+      ];
+      
+      function animateDrone(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        // Move the drone group along the path
+        const currentLength = progress * pathLength;
+        const point = path.getPointAtLength(currentLength);
+        droneMarker.setAttribute('transform', `translate(${point.x}, ${point.y})`);
+        
+        // Log telemetry statements
+        logs.forEach(log => {
+          if (elapsed >= log.time) {
+            logText.innerText = log.msg;
+          }
+        });
+        
+        // Timer display
+        const eta = Math.max(0, Math.ceil((duration - elapsed) / 1000));
+        logTimer.innerText = eta > 0 ? `ETA: ${eta}s` : `ARRIVED`;
+        
+        if (progress < 1) {
+          requestAnimationFrame(animateDrone);
+        } else {
+          // Simulation complete
+          setTimeout(completeSimulation, 1200);
+        }
+      }
+      
+      requestAnimationFrame(animateDrone);
+    }
+
+    function completeSimulation() {
+      trackerScreen.style.display = 'none';
+      successScreen.style.display = 'flex';
+      
+      statusBadge.className = 'status-badge status-success';
+      statusText.innerText = 'DELIVERY COMPLETE';
+      
+      // Populate details
+      document.getElementById('summary-batter').innerText = orderConfig.batter;
+      document.getElementById('summary-filling').innerText = orderConfig.filling;
+      document.getElementById('summary-floor').innerText = orderConfig.floor;
+      
+      // Trigger Lucide update for icons inside screens
+      lucide.createIcons();
+    }
+
+    function resetSimulation() {
+      successScreen.style.display = 'none';
+      trackerScreen.style.display = 'none';
+      configScreen.style.display = 'flex';
+      
+      statusBadge.className = 'status-badge status-idle';
+      statusText.innerText = 'SYSTEM READY';
+      
+      // Reset drone marker position
+      droneMarker.setAttribute('transform', 'translate(50, 220)');
+    }
+
+    // Newsletter Handling
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const successMsg = document.getElementById('newsletter-success-msg');
+      
+      if (emailInput.value) {
+        successMsg.style.display = 'flex';
+        emailInput.value = '';
+        
+        setTimeout(() => {
+          successMsg.style.display = 'none';
+        }, 5000);
+      }
+    }
+  </script>
+</body>
+</html>
